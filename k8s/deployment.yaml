@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zenda-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: zenda-app
+  template:
+    metadata:
+      labels:
+        app: zenda-app
+    spec:
+      containers:
+        - name: zenda-app
+          image: viraj89/zenda-assessment:latest
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 8080
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 15
